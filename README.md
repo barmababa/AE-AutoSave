@@ -22,8 +22,33 @@ Smart, customizable auto-save utility for Adobe After Effects.
 **Free • Open Source • No Ads • No Registration • No Telemetry**
 
 [English](#english) | [Русский](#russian)
+<img width="895" height="594" alt="{42969371-0B58-4956-BDAA-914218E13D61}" src="https://github.com/user-attachments/assets/cb81cc29-ade0-4bc4-8821-b62d1f835007" />
+
+
 
 </div>
+
+<details>
+<summary><b>📸 More screenshots / Больше скриншотов</b></summary>
+
+### Appearance / Оформление
+
+<img width="939" height="600" alt="{8198E55E-C6AB-4893-A421-195B7CEC950A}" src="https://github.com/user-attachments/assets/c3a45597-f0f3-4140-96ad-b7f3ef96fdac" />
+
+
+
+### Notifications / Уведомления
+
+<img width="929" height="599" alt="{DA5CAF68-2759-417E-90D1-0EEFBA1516B2}" src="https://github.com/user-attachments/assets/d39c2a4c-3305-4f91-b764-738425fe522c" />
+
+
+### Notification preview / Пример уведомления
+
+<img width="357" height="108" alt="{64463A1F-C96D-4F70-8131-CCD040966342}" src="https://github.com/user-attachments/assets/6d9deced-66a6-4432-aa65-f6652ef694f1" />
+
+
+</details>
+
 
 ---
 
