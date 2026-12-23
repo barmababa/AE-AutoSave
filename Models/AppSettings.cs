@@ -7,7 +7,8 @@ public class AppSettings
 
     public int IntervalMs { get; set; } = 60000;
     public int IdleDelayMs { get; set; } = 5000;
-    public int BackupCount { get; set; } = 1;
+    public int BackupCount { get; set; } = 3;
+    public int SettingsVersion { get; set; } = 0;
 
     public bool Notifications { get; set; } = true;
     public bool Animations { get; set; } = true;
@@ -40,4 +41,10 @@ public class AppSettings
     public bool ToastAnimation { get; set; } = true;
     public bool ToastProgress { get; set; } = true;
     public bool ToastTime { get; set; } = true;
+
+    public string ProjectRoot { get; set; } =
+        System.IO.Path.Combine(
+            System.Environment.GetFolderPath(
+                System.Environment.SpecialFolder.MyDocuments),
+            "SavedProjects");
 }

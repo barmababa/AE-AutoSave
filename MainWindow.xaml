@@ -509,6 +509,88 @@
         </Grid>
        </Border>
 
+              <Border Style="{StaticResource Card}">
+        <Grid>
+
+         <StackPanel VerticalAlignment="Center">
+
+          <TextBlock Text="Количество резервных копий"
+                     Style="{StaticResource Heading}"/>
+
+          <TextBlock Text="От 1 до 10 предыдущих версий"
+                     Style="{StaticResource Hint}"/>
+
+         </StackPanel>
+
+         <TextBox x:Name="BackupCountBox"
+                  Width="110"
+                  Height="36"
+                  MaxLength="2"
+                  FontSize="16"
+                  HorizontalAlignment="Right"/>
+
+        </Grid>
+       </Border>
+
+              <Border Style="{StaticResource Card}">
+        <StackPanel>
+
+         <TextBlock Text="Библиотека проектов"
+                    Style="{StaticResource Heading}"/>
+
+         <TextBlock Text="Папка для организованных проектов и резервных копий"
+                    Style="{StaticResource Hint}"/>
+
+         <Grid Margin="0,12,0,6">
+
+          <Grid.ColumnDefinitions>
+           <ColumnDefinition Width="*"/>
+           <ColumnDefinition Width="115"/>
+          </Grid.ColumnDefinitions>
+
+          <TextBox x:Name="ProjectRootBox"
+                   Height="38"
+                   FontSize="13"
+                   IsReadOnly="True"
+                   TextAlignment="Left"
+                   Padding="10,4"
+                   VerticalContentAlignment="Center"
+                   HorizontalScrollBarVisibility="Auto"/>
+
+          <Button Grid.Column="1"
+                  Content="Обзор"
+                  Click="BrowseProjectRoot"/>
+
+         </Grid>
+
+         <UniformGrid Columns="2">
+
+          <Button Content="Открыть папку"
+                  Click="OpenProjectRoot"/>
+
+          <Button Content="По умолчанию"
+                  Click="DefaultProjectRoot"/>
+
+         </UniformGrid>
+
+         <Button Content="Организовать текущий проект"
+                 Background="{DynamicResource Accent}"
+                 Click="OrganizeProject"
+                 Margin="4,10,4,4"/>
+
+         <TextBlock
+             Text="Исходный файл проекта не удаляется."
+             Style="{StaticResource Hint}"/>
+
+        </StackPanel>
+       </Border>
+
+              <Button Content="Управление After Effects"
+               Background="{DynamicResource Accent}"
+               Height="43"
+               Margin="0,0,0,12"
+               Click="OpenIntegration"/>
+
        <Button Content="Сбросить все настройки"
                Background="#774351"
                Click="ResetAllClick"/>
@@ -527,7 +609,7 @@
                     FontSize="27"
                     FontWeight="SemiBold"
                     Foreground="{DynamicResource Accent}"/>
-         <TextBlock Text="Версия 0.3.0 Alpha"
+         <TextBlock Text="Версия 0.4.0 Beta"
                     Style="{StaticResource Hint}"/>
          <TextBlock Text="envxw &amp; GPT Astra 6.3"
                     FontSize="18" Margin="0,25,0,5"/>
@@ -607,7 +689,7 @@
      <Button Content="?   О программе"
              Background="Transparent"
              Tag="5" Click="Navigate"/>
-     <TextBlock Text="v0.3.0 Alpha"
+     <TextBlock Text="v0.4.0 Beta"
                 HorizontalAlignment="Center"
                 Foreground="#728197"/>
     </StackPanel>

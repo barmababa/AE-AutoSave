@@ -9,6 +9,42 @@ public partial class MainWindow
 {
     private readonly Dictionary<string, string> translations = new()
     {
+        ["Количество резервных копий"] = "Backup count",
+        ["От 1 до 10 предыдущих версий"] = "Keep 1 to 10 previous versions",
+        ["Количество копий: от 1 до 10"] = "Backup count: 1 to 10",
+        ["Библиотека проектов"] = "Project library",
+
+        ["Папка для организованных проектов и резервных копий"] =
+            "Storage for organized projects and backups",
+
+        ["Обзор"] = "Browse",
+
+        ["Открыть папку"] = "Open folder",
+
+        ["По умолчанию"] = "Default",
+
+        ["Организовать текущий проект"] =
+            "Organize current project",
+
+        ["Исходный файл проекта не удаляется."] =
+            "The original project file will not be deleted.",
+
+        ["Сначала нажмите Применить"] =
+            "Click Apply first",
+
+        ["Запустите After Effects"] =
+            "Launch After Effects first",
+
+        ["Включите автосохранение"] =
+            "Enable auto-save first",
+
+        ["Ожидание подтверждения в AE"] =
+            "Waiting for confirmation in AE",
+
+        ["Выберите папку проектов"] =
+            "Select project folder",
+
+        ["Управление After Effects"] = "Manage After Effects",
         ["Главная"] = "Home",
         ["Оформление"] = "Appearance",
         ["Уведомления"] = "Notifications",
@@ -104,7 +140,7 @@ public partial class MainWindow
         ["Сбросить все настройки"] = "Reset all settings",
         ["Информация о приложении"] = "Application information",
 
-        ["Версия 0.3.0 Alpha"] = "Version 0.3.0 Alpha",
+        ["Версия 0.4.0 Beta"] = "Version 0.4.0 Beta",
 
         ["Приложение разработано при помощи ИИ."] =
             "Developed with the assistance of AI.",

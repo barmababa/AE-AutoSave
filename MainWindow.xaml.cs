@@ -19,6 +19,8 @@ namespace AEAutoSave;
 public partial class MainWindow : Window
 {
     private AppSettings settings = new();
+
+    private HeartbeatService? heartbeat;
     private readonly DispatcherTimer timer = new();
     private readonly Forms.NotifyIcon tray = new();
 
@@ -64,6 +66,37 @@ public partial class MainWindow : Window
                 ex.Message +
                 "\nЗагружены стандартные значения.");
         }
+
+        try
+        {
+            heartbeat = new HeartbeatService();
+
+            if (settings.SettingsVersion < 4)
+            {
+                settings.BackupCount = 3;
+                settings.SettingsVersion = 4;
+
+                SettingsManager.Save(settings);
+            }
+        }
+        catch (Exception ex)
+        {
+            heartbeat?.Dispose();
+
+            MessageBox.Show(
+                "Не удалось запустить AE AutoSave.\n" +
+                "Возможно, приложение уже запущено.\n\n" +
+                ex.Message,
+                "AE AutoSave");
+
+            Application.Current.Shutdown();
+            return;
+        }
+
+        Application.Current.Exit += (_, _) =>
+        {
+            heartbeat?.Dispose();
+        };
 
         SetupTray();
 
@@ -180,6 +213,7 @@ public partial class MainWindow : Window
             return;
         }
 
+        heartbeat?.Dispose();
         timer.Stop();
 
         toast?.Close();
@@ -302,10 +336,15 @@ public partial class MainWindow : Window
 
         DelayBox.Text = data.IdleDelayMs.ToString();
 
+        BackupCountBox.Text =
+            Math.Clamp(data.BackupCount, 1, 10).ToString();
+
         RadiusSlider.Value = data.CornerRadius;
         OpacitySlider.Value = data.Opacity * 100;
         AccentBox.Text = data.AccentColor;
         DisplayToastSettings(data);
+
+        ProjectRootBox.Text = data.ProjectRoot;
     }
 
     private void ShowPage(int index)
@@ -457,6 +496,18 @@ public partial class MainWindow : Window
                 return;
             }
 
+            if (!int.TryParse(
+                BackupCountBox.Text,
+                out int backupCount) ||
+                backupCount < 1 ||
+                backupCount > 10)
+            {
+                StatusText.Text =
+                    T("Количество копий: от 1 до 10");
+
+                return;
+            }
+
             var next = new AppSettings
             {
                 Enabled = EnabledSwitch.IsChecked == true,
@@ -476,7 +527,9 @@ public partial class MainWindow : Window
 
                 BackgroundColor = settings.BackgroundColor,
                 Language = LanguageBox.SelectedIndex == 1 ? "en" : "ru",
-                BackupCount = settings.BackupCount,
+                BackupCount = backupCount,
+                ProjectRoot = ProjectRootBox.Text,
+                SettingsVersion = 4,
                 Countdown = settings.Countdown
             };
 
@@ -541,6 +594,8 @@ public partial class MainWindow : Window
                 HiddenSwitch.IsChecked = false;
                 PowerSwitch.IsChecked = false;
                 DelayBox.Text = d.IdleDelayMs.ToString();
+                BackupCountBox.Text = "3";
+                ProjectRootBox.Text = d.ProjectRoot;
                 break;
 
             default:
@@ -565,7 +620,10 @@ public partial class MainWindow : Window
         {
             StartupManager.Set(false);
 
-            var defaults = new AppSettings();
+            var defaults = new AppSettings
+            {
+                SettingsVersion = 4
+            };
 
             SettingsManager.Save(defaults);
 

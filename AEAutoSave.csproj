@@ -7,7 +7,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
-    <Version>0.3.0</Version>
+    <Version>0.4.0</Version>
     <AssemblyName>AEAutoSave</AssemblyName>
     <RootNamespace>AEAutoSave</RootNamespace>
       <ApplicationIcon>Assets\App.ico</ApplicationIcon>
@@ -22,6 +22,12 @@
   <ItemGroup>
     <Resource Include="Assets\App.ico" />
     <Resource Include="Assets\Logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Scripts\AEAutoSave.jsx">
+      <LogicalName>AEAutoSave.Script</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
 
 </Project>
