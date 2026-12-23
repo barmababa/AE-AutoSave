@@ -8,7 +8,7 @@
 
 Smart, customizable auto-save utility for Adobe After Effects.
 
-![Version](https://img.shields.io/badge/Version-0.3.0_Alpha-9182F4?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-0.4.0_Beta-9182F4?style=for-the-badge)
 ![Windows](https://img.shields.io/badge/Windows-11-4285F4?style=for-the-badge&logo=windows)
 ![After Effects](https://img.shields.io/badge/After_Effects-2025-9999FF?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-23BF99?style=for-the-badge)
